@@ -174,7 +174,7 @@ function SCENE(code,bw,opt){opt=opt||{};const keep=BW;BW=!!bw;const[bg,sk,gr]=(c
 // un personnage ou objet seul : pour marionnettes, memory, coloriage
 function PIECE(n,bw,a){const k=BW;BW=!!bw;let w=120,b='';if(E[n]&&!['barque'].includes(n)){w=E[n][0];b=E[n][1](a)}else if(N[n]){b=who(n,a);w=130}else if(SKY[n]){BW=k;return null}else if(n=='barque'){w=340;b=BO[a||'joie']()}else{BW=k;return null}
  BW=k;return{w,b}}
-// Quatrième partie du code = illustration (img/<nom>.jpg), et img/<nom>-c.jpg pour le coloriage si la leçon le prévoit.
-const PHOTO=(code,bw,opt)=>{opt=opt||{};const n=(code.split('|')[3]||'').split('*'),k=n[0];if(!k||(bw&&n[1]!='c'))return SCENE(code,bw,opt);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${opt.pw?(400-opt.pw/2)+' 0 '+opt.pw+' 450':'0 0 800 450'}" ${opt.at||''} role="img" aria-label="Illustration"><image href="img/${k}${bw?'-c':''}.jpg" width="800" height="450" preserveAspectRatio="xMidYMid slice"/></svg>`};
+// Quatrième partie du code = illustration de img/ : grande, petite (opt.p) ou coloriage (bw).
+const PHOTO=(code,bw,opt)=>{opt=opt||{};const k=code.split('|')[3];if(!k)return SCENE(code,bw,opt);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${opt.pw?(400-opt.pw/2)+' 0 '+opt.pw+' 450':'0 0 800 450'}" ${opt.at||''} role="img" aria-label="Illustration"><image href="img/${bw?k.replace(/-\d+$/,'-c.svg'):k+(opt.p?'-p':'')+'.webp'}" width="800" height="450" preserveAspectRatio="xMidYMid ${bw?'meet':'slice'}"/></svg>`};
 window.SCENE=PHOTO;window.PIECE=PIECE;window.ART_NAMES={N,E};
 })();
